@@ -1,0 +1,72 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flowsight-frontend
+  namespace: flowsight
+  labels:
+    app: flowsight
+    component: frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: flowsight
+      component: frontend
+  template:
+    metadata:
+      labels:
+        app: flowsight
+        component: frontend
+    spec:
+      containers:
+      - name: frontend
+        image: flowsight/frontend:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          name: http
+        env:
+        - name: VITE_API_URL
+          value: "http://flowsight-backend:8000"
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 512Mi
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: flowsight-frontend
+  namespace: flowsight
+  labels:
+    app: flowsight
+    component: frontend
+spec:
+  type: LoadBalancer
+  ports:
+  - port: 80
+    targetPort: 80
+    protocol: TCP
+    name: http
+  selector:
+    app: flowsight
+    component: frontend

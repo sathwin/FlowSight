@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: flowsight-config
+  namespace: flowsight
+  labels:
+    app: flowsight
+data:
+  # Backend configuration
+  ENVIRONMENT: "production"
+  LOG_LEVEL: "INFO"
+  LOG_FORMAT: "json"
+
+  # Redis configuration
+  REDIS_HOST: "flowsight-redis"
+  REDIS_PORT: "6379"
+  REDIS_DB: "0"
+
+  # Kafka configuration
+  KAFKA_BOOTSTRAP_SERVERS: "flowsight-kafka:9092"
+  KAFKA_TOPIC_PREFIX: "flowsight"
+  KAFKA_GROUP_ID: "flowsight-consumer-group"
+
+  # Model configuration
+  MODEL_INPUT_SIZE: "640"
+  CONFIDENCE_THRESHOLD: "0.75"
+  NMS_THRESHOLD: "0.45"
+
+  # API configuration
+  API_PREFIX: "/api"
+  CORS_ORIGINS: "*"
+
+  # Monitoring
+  PROMETHEUS_ENABLED: "true"
+  METRICS_PORT: "8000"

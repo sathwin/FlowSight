@@ -1,0 +1,125 @@
+{
+  "camera_id": "cam_001",
+  "timestamp": "2024-01-15T10:30:00Z",
+  "frame_id": 12345,
+  "frame_width": 1920,
+  "frame_height": 1080,
+  "inference_time_ms": 23.5,
+  "fps": 28.5,
+  "detections": [
+    {
+      "id": "det_001",
+      "class_name": "car",
+      "confidence": 0.95,
+      "bounding_box": {
+        "x": 245,
+        "y": 380,
+        "width": 120,
+        "height": 85
+      },
+      "speed": 45.5,
+      "direction": "north",
+      "tracking_id": 1
+    },
+    {
+      "id": "det_002",
+      "class_name": "truck",
+      "confidence": 0.89,
+      "bounding_box": {
+        "x": 680,
+        "y": 420,
+        "width": 180,
+        "height": 140
+      },
+      "speed": 38.2,
+      "direction": "south",
+      "tracking_id": 2
+    },
+    {
+      "id": "det_003",
+      "class_name": "car",
+      "confidence": 0.92,
+      "bounding_box": {
+        "x": 1100,
+        "y": 340,
+        "width": 115,
+        "height": 80
+      },
+      "speed": 52.3,
+      "direction": "north",
+      "tracking_id": 3
+    },
+    {
+      "id": "det_004",
+      "class_name": "motorcycle",
+      "confidence": 0.87,
+      "bounding_box": {
+        "x": 450,
+        "y": 290,
+        "width": 65,
+        "height": 70
+      },
+      "speed": 55.8,
+      "direction": "east",
+      "tracking_id": 4
+    },
+    {
+      "id": "det_005",
+      "class_name": "bus",
+      "confidence": 0.96,
+      "bounding_box": {
+        "x": 1400,
+        "y": 480,
+        "width": 220,
+        "height": 160
+      },
+      "speed": 35.1,
+      "direction": "west",
+      "tracking_id": 5
+    },
+    {
+      "id": "det_006",
+      "class_name": "car",
+      "confidence": 0.91,
+      "bounding_box": {
+        "x": 820,
+        "y": 360,
+        "width": 110,
+        "height": 78
+      },
+      "speed": 48.7,
+      "direction": "north",
+      "tracking_id": 6
+    },
+    {
+      "id": "det_007",
+      "class_name": "van",
+      "confidence": 0.88,
+      "bounding_box": {
+        "x": 1550,
+        "y": 395,
+        "width": 135,
+        "height": 95
+      },
+      "speed": 42.3,
+      "direction": "south",
+      "tracking_id": 7
+    },
+    {
+      "id": "det_008",
+      "class_name": "car",
+      "confidence": 0.94,
+      "bounding_box": {
+        "x": 320,
+        "y": 450,
+        "width": 118,
+        "height": 82
+      },
+      "speed": 41.2,
+      "direction": "east",
+      "tracking_id": 8
+    }
+  ],
+  "vehicle_count": 8,
+  "average_confidence": 0.915
+}
