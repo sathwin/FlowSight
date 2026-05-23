@@ -106,32 +106,33 @@ export const Overview: React.FC = () => {
     <div className="min-h-screen" style={{ background: 'var(--bg-primary)' }}>
       {/* Header */}
       <header
-        className="border-b backdrop-blur-glass"
+        className="border-b backdrop-blur"
         style={{
-          background: 'rgba(19, 23, 41, 0.95)',
+          background: 'rgba(10, 10, 10, 0.95)',
           borderColor: 'var(--border-primary)',
         }}
       >
         <div className="px-6 py-6">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-display gradient-text">System Overview</h1>
-              <p className="text-xs font-mono mt-2" style={{ color: 'var(--text-muted)' }}>
-                REAL-TIME TRAFFIC INTELLIGENCE MONITORING
+              <h1 className="text-2xl font-semibold" style={{ color: 'var(--text-primary)' }}>
+                System Overview
+              </h1>
+              <p className="text-sm mt-1" style={{ color: 'var(--text-muted)' }}>
+                Real-time traffic intelligence monitoring
               </p>
             </div>
             <div className="flex items-center space-x-2">
               <div
                 className="px-4 py-2 rounded-lg"
                 style={{
-                  background: 'rgba(0, 255, 136, 0.1)',
-                  border: '1px solid var(--accent-success)',
+                  background: 'var(--bg-tertiary)',
                 }}
               >
                 <div className="flex items-center space-x-2">
                   <div className="status-dot" style={{ background: 'var(--accent-success)' }} />
-                  <span className="text-sm font-mono font-bold" style={{ color: 'var(--accent-success)' }}>
-                    ALL SYSTEMS OPERATIONAL
+                  <span className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                    All Systems Operational
                   </span>
                 </div>
               </div>
@@ -143,7 +144,7 @@ export const Overview: React.FC = () => {
       <div className="px-6 py-8">
         {/* Key Metrics */}
         <section className="mb-8">
-          <h2 className="text-sm font-mono font-bold uppercase tracking-wider mb-4" style={{ color: 'var(--text-primary)' }}>
+          <h2 className="text-sm font-medium mb-4" style={{ color: 'var(--text-primary)' }}>
             Key Metrics
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -180,73 +181,72 @@ export const Overview: React.FC = () => {
 
         {/* Model Performance */}
         <section className="mb-8">
-          <h2 className="text-sm font-mono font-bold uppercase tracking-wider mb-4" style={{ color: 'var(--text-primary)' }}>
+          <h2 className="text-sm font-medium mb-4" style={{ color: 'var(--text-primary)' }}>
             Model Performance
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="card-command-center p-6 animate-slide-in">
+            <div className="card p-6">
               <div className="flex items-center justify-between mb-4">
-                <p className="text-xs font-mono font-medium uppercase" style={{ color: 'var(--text-muted)' }}>
+                <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
                   Avg Confidence
                 </p>
                 <CheckCircle className="w-5 h-5" style={{ color: 'var(--accent-success)' }} />
               </div>
-              <p className="text-2xl font-display mb-2" style={{ color: 'var(--text-primary)' }}>
+              <p className="text-2xl font-semibold mb-2" style={{ color: 'var(--text-primary)' }}>
                 {stats.avgConfidence.toFixed(1)}%
               </p>
-              <div className="w-full rounded-full h-2" style={{ background: 'var(--bg-tertiary)' }}>
+              <div className="w-full rounded-full h-1.5" style={{ background: 'var(--bg-tertiary)' }}>
                 <div
-                  className="h-2 rounded-full transition-all duration-500"
+                  className="h-1.5 rounded-full transition-all duration-500"
                   style={{
                     width: `${stats.avgConfidence}%`,
-                    background: 'linear-gradient(90deg, var(--accent-success), var(--accent-cyan))',
-                    boxShadow: 'var(--glow-success)',
+                    background: 'var(--accent-success)',
                   }}
                 />
               </div>
             </div>
 
-            <div className="card-command-center p-6 animate-slide-in">
+            <div className="card p-6">
               <div className="flex items-center justify-between mb-4">
-                <p className="text-xs font-mono font-medium uppercase" style={{ color: 'var(--text-muted)' }}>
+                <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
                   P95 Latency
                 </p>
-                <Clock className="w-5 h-5" style={{ color: 'var(--accent-blue)' }} />
+                <Clock className="w-5 h-5" style={{ color: 'var(--accent-info)' }} />
               </div>
-              <p className="text-2xl font-display mb-2" style={{ color: 'var(--text-primary)' }}>
+              <p className="text-2xl font-semibold mb-2" style={{ color: 'var(--text-primary)' }}>
                 {stats.p95Latency.toFixed(1)}ms
               </p>
-              <p className="text-xs font-mono" style={{ color: 'var(--text-muted)' }}>
+              <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
                 95th percentile
               </p>
             </div>
 
-            <div className="card-command-center p-6 animate-slide-in">
+            <div className="card p-6">
               <div className="flex items-center justify-between mb-4">
-                <p className="text-xs font-mono font-medium uppercase" style={{ color: 'var(--text-muted)' }}>
+                <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
                   Frames Processed
                 </p>
-                <Activity className="w-5 h-5" style={{ color: 'var(--accent-cyan)' }} />
+                <Activity className="w-5 h-5" style={{ color: 'var(--text-secondary)' }} />
               </div>
-              <p className="text-2xl font-display mb-2" style={{ color: 'var(--text-primary)' }}>
+              <p className="text-2xl font-semibold mb-2" style={{ color: 'var(--text-primary)' }}>
                 {stats.totalFrames * 1247}
               </p>
-              <p className="text-xs font-mono" style={{ color: 'var(--text-muted)' }}>
+              <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
                 Total frames
               </p>
             </div>
 
-            <div className="card-command-center p-6 animate-slide-in">
+            <div className="card p-6">
               <div className="flex items-center justify-between mb-4">
-                <p className="text-xs font-mono font-medium uppercase" style={{ color: 'var(--text-muted)' }}>
+                <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
                   Dropped Frames
                 </p>
                 <AlertTriangle className="w-5 h-5" style={{ color: 'var(--accent-warning)' }} />
               </div>
-              <p className="text-2xl font-display mb-2" style={{ color: 'var(--text-primary)' }}>
+              <p className="text-2xl font-semibold mb-2" style={{ color: 'var(--text-primary)' }}>
                 {stats.droppedFrames}
               </p>
-              <p className="text-xs font-mono" style={{ color: 'var(--text-muted)' }}>
+              <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
                 0.00% drop rate
               </p>
             </div>
@@ -255,60 +255,59 @@ export const Overview: React.FC = () => {
 
         {/* Cameras Status */}
         <section className="mb-8">
-          <h2 className="text-sm font-mono font-bold uppercase tracking-wider mb-4" style={{ color: 'var(--text-primary)' }}>
+          <h2 className="text-sm font-medium mb-4" style={{ color: 'var(--text-primary)' }}>
             Camera Status
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {cameras.map((camera) => {
               const isOnline = camera.status === 'online';
               return (
-                <div key={camera.id} className="card-command-center p-6 animate-slide-in">
+                <div key={camera.id} className="card p-6">
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center space-x-3">
                       <div
-                        className="w-10 h-10 rounded-lg flex items-center justify-center"
+                        className="w-10 h-10 rounded flex items-center justify-center"
                         style={{
-                          background: 'linear-gradient(135deg, var(--accent-cyan), var(--accent-blue))',
-                          boxShadow: isOnline ? 'var(--glow-cyan)' : 'none',
+                          background: 'var(--bg-tertiary)',
                         }}
                       >
-                        <Activity className="w-5 h-5" style={{ color: 'var(--bg-primary)' }} />
+                        <Activity className="w-5 h-5" style={{ color: 'var(--text-primary)' }} />
                       </div>
                       <div>
-                        <h3 className="font-mono font-bold text-sm" style={{ color: 'var(--text-primary)' }}>
+                        <h3 className="font-semibold text-sm" style={{ color: 'var(--text-primary)' }}>
                           {camera.name}
                         </h3>
-                        <p className="text-xs font-mono" style={{ color: 'var(--text-muted)' }}>
+                        <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
                           {camera.location}
                         </p>
                       </div>
                     </div>
-                    <span
-                      className="px-2 py-1 rounded text-xs font-mono font-bold flex items-center space-x-1"
-                      style={{
-                        background: isOnline ? 'rgba(0, 255, 136, 0.1)' : 'rgba(255, 68, 68, 0.1)',
-                        border: `1px solid ${isOnline ? 'var(--accent-success)' : 'var(--accent-danger)'}`,
-                        color: isOnline ? 'var(--accent-success)' : 'var(--accent-danger)',
-                      }}
-                    >
+                    <div className="flex items-center space-x-1.5">
                       <div
                         className="status-dot"
                         style={{ background: isOnline ? 'var(--accent-success)' : 'var(--accent-danger)' }}
                       />
-                      <span>{camera.status.toUpperCase()}</span>
-                    </span>
+                      <span
+                        className="text-xs capitalize"
+                        style={{
+                          color: isOnline ? 'var(--accent-success)' : 'var(--accent-danger)',
+                        }}
+                      >
+                        {camera.status}
+                      </span>
+                    </div>
                   </div>
 
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between text-sm font-mono">
+                    <div className="flex items-center justify-between text-sm">
                       <span style={{ color: 'var(--text-muted)' }}>Resolution</span>
-                      <span style={{ color: 'var(--text-primary)' }} className="font-bold">
+                      <span style={{ color: 'var(--text-primary)' }} className="font-medium">
                         {camera.resolution}
                       </span>
                     </div>
-                    <div className="flex items-center justify-between text-sm font-mono">
+                    <div className="flex items-center justify-between text-sm">
                       <span style={{ color: 'var(--text-muted)' }}>FPS</span>
-                      <span style={{ color: 'var(--accent-cyan)' }} className="font-bold">
+                      <span style={{ color: 'var(--text-primary)' }} className="font-medium">
                         {camera.fps}
                       </span>
                     </div>
@@ -321,7 +320,7 @@ export const Overview: React.FC = () => {
 
         {/* Event Stream */}
         <section>
-          <h2 className="text-sm font-mono font-bold uppercase tracking-wider mb-4" style={{ color: 'var(--text-primary)' }}>
+          <h2 className="text-sm font-medium mb-4" style={{ color: 'var(--text-primary)' }}>
             Live Event Stream
           </h2>
           <EventStream />

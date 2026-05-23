@@ -60,16 +60,14 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onToggle }) => {
         >
           <div className="flex items-center space-x-3">
             <div
-              className="relative w-8 h-8 rounded-lg flex items-center justify-center overflow-hidden"
+              className="w-8 h-8 rounded flex items-center justify-center"
               style={{
-                background: 'linear-gradient(135deg, var(--accent-cyan), var(--accent-blue))',
-                boxShadow: 'var(--glow-cyan)',
+                background: 'var(--text-primary)',
               }}
             >
               <Zap className="w-5 h-5" style={{ color: 'var(--bg-primary)' }} />
-              <div className="absolute inset-0 animate-pulse-glow" style={{ opacity: 0.3 }} />
             </div>
-            <span className="font-display text-xl" style={{ color: 'var(--text-primary)' }}>
+            <span className="font-semibold text-xl" style={{ color: 'var(--text-primary)' }}>
               FlowSight
             </span>
           </div>
@@ -92,15 +90,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onToggle }) => {
               to={item.to}
               className={({ isActive }) =>
                 clsx(
-                  'flex items-center space-x-3 px-4 py-3 rounded-lg transition-all duration-200',
-                  'text-sm font-medium relative overflow-hidden group',
-                  isActive && 'active-nav-link'
+                  'flex items-center space-x-3 px-4 py-2.5 rounded-lg transition-all',
+                  'text-sm font-medium',
+                  isActive && 'bg-white bg-opacity-5'
                 )
               }
               style={({ isActive }) => ({
-                color: isActive ? 'var(--accent-cyan)' : 'var(--text-secondary)',
-                background: isActive ? 'rgba(0, 212, 255, 0.1)' : 'transparent',
-                border: `1px solid ${isActive ? 'var(--accent-cyan)' : 'transparent'}`,
+                color: isActive ? 'var(--text-primary)' : 'var(--text-secondary)',
               })}
               onClick={() => {
                 if (window.innerWidth < 1024) {
@@ -108,34 +104,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onToggle }) => {
                 }
               }}
             >
-              {({ isActive }) => (
-                <>
-                  {isActive && (
-                    <div
-                      className="absolute left-0 top-0 bottom-0 w-1"
-                      style={{
-                        background: 'var(--accent-cyan)',
-                        boxShadow: '0 0 10px var(--accent-cyan)',
-                      }}
-                    />
-                  )}
-                  <item.icon
-                    className="w-5 h-5 transition-transform group-hover:scale-110"
-                    style={{
-                      color: isActive ? 'var(--accent-cyan)' : 'var(--text-secondary)',
-                    }}
-                  />
-                  <span className="transition-all">{item.name}</span>
-                  {isActive && (
-                    <div className="ml-auto">
-                      <div
-                        className="status-dot"
-                        style={{ background: 'var(--accent-cyan)' }}
-                      />
-                    </div>
-                  )}
-                </>
-              )}
+              <item.icon className="w-5 h-5" />
+              <span>{item.name}</span>
             </NavLink>
           ))}
         </nav>
@@ -145,20 +115,18 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onToggle }) => {
           className="p-4"
           style={{ borderTop: '1px solid var(--border-primary)' }}
         >
-          <div className="card-command-center p-4">
+          <div className="px-4 py-3 rounded-lg" style={{ background: 'var(--bg-tertiary)' }}>
             <div className="flex items-center space-x-3">
-              <div className="flex-shrink-0 relative">
-                <div
-                  className="w-2 h-2 rounded-full status-dot"
-                  style={{ background: 'var(--accent-success)' }}
-                />
-              </div>
+              <div
+                className="status-dot"
+                style={{ background: 'var(--accent-success)' }}
+              />
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium font-mono" style={{ color: 'var(--text-primary)' }}>
-                  SYSTEM ONLINE
+                <p className="text-xs font-medium" style={{ color: 'var(--text-primary)' }}>
+                  System Online
                 </p>
-                <p className="text-xs font-mono" style={{ color: 'var(--text-muted)' }}>
-                  v1.0.0 • Production
+                <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
+                  v1.0.0
                 </p>
               </div>
             </div>
@@ -169,11 +137,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onToggle }) => {
       {/* Mobile menu button */}
       <button
         onClick={onToggle}
-        className="fixed top-4 left-4 z-40 lg:hidden p-2 rounded-lg glow-cyan"
+        className="fixed top-4 left-4 z-40 lg:hidden p-2 rounded-lg"
         style={{
           background: 'var(--bg-secondary)',
-          color: 'var(--accent-cyan)',
-          border: '1px solid var(--accent-cyan)',
+          color: 'var(--text-primary)',
+          border: '1px solid var(--border-primary)',
         }}
       >
         <Menu className="w-6 h-6" />

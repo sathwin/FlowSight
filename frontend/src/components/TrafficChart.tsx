@@ -23,17 +23,16 @@ const CustomTooltip = ({ active, payload, label }: any) => {
   if (active && payload && payload.length) {
     return (
       <div
-        className="backdrop-blur-glass p-3 rounded-lg border"
+        className="p-3 rounded-lg border"
         style={{
           background: 'var(--bg-secondary)',
-          borderColor: 'var(--accent-cyan)',
-          boxShadow: 'var(--glow-cyan)',
+          borderColor: 'var(--border-accent)',
         }}
       >
-        <p className="text-xs font-mono mb-1" style={{ color: 'var(--text-muted)' }}>
+        <p className="text-xs mb-1" style={{ color: 'var(--text-muted)' }}>
           {label}
         </p>
-        <p className="text-sm font-mono font-bold" style={{ color: payload[0].color }}>
+        <p className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
           {payload[0].value.toFixed(2)}
         </p>
       </div>
@@ -55,24 +54,23 @@ export const TrafficChart: React.FC<TrafficChartProps> = ({
   const ChartComponent = type === 'line' ? AreaChart : BarChart;
 
   return (
-    <div className="card-command-center p-6 animate-slide-in">
+    <div className="card p-6">
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
         <h3
-          className="text-sm font-mono font-bold uppercase tracking-wider"
+          className="text-sm font-medium capitalize"
           style={{ color: 'var(--text-primary)' }}
         >
           {timeSeries.metric.replace(/_/g, ' ')}
         </h3>
         <div
-          className="px-2 py-1 rounded text-xs font-mono"
+          className="px-2 py-1 rounded text-xs"
           style={{
-            background: 'rgba(0, 212, 255, 0.1)',
-            color: 'var(--accent-cyan)',
-            border: '1px solid var(--accent-cyan)',
+            background: 'var(--bg-tertiary)',
+            color: 'var(--text-secondary)',
           }}
         >
-          REALTIME
+          Realtime
         </div>
       </div>
 
@@ -87,14 +85,13 @@ export const TrafficChart: React.FC<TrafficChartProps> = ({
           </defs>
           <CartesianGrid
             strokeDasharray="3 3"
-            stroke="rgba(0, 212, 255, 0.1)"
+            stroke="rgba(255, 255, 255, 0.05)"
             vertical={false}
           />
           <XAxis
             dataKey="timestamp"
             tick={{
               fontSize: 11,
-              fontFamily: 'JetBrains Mono, monospace',
               fill: 'var(--text-muted)',
             }}
             stroke="var(--border-primary)"
@@ -103,7 +100,6 @@ export const TrafficChart: React.FC<TrafficChartProps> = ({
           <YAxis
             tick={{
               fontSize: 11,
-              fontFamily: 'JetBrains Mono, monospace',
               fill: 'var(--text-muted)',
             }}
             stroke="var(--border-primary)"
@@ -139,22 +135,22 @@ export const TrafficChart: React.FC<TrafficChartProps> = ({
       </ResponsiveContainer>
 
       {/* Stats footer */}
-      <div className="mt-4 pt-4 border-t flex items-center justify-between text-xs font-mono" style={{ borderColor: 'var(--border-primary)' }}>
+      <div className="mt-4 pt-4 border-t flex items-center justify-between text-xs" style={{ borderColor: 'var(--border-primary)' }}>
         <div style={{ color: 'var(--text-muted)' }}>
-          AVG:{' '}
-          <span style={{ color: 'var(--text-primary)' }} className="font-bold">
+          Avg:{' '}
+          <span style={{ color: 'var(--text-primary)' }} className="font-semibold">
             {(data.reduce((acc, d) => acc + d.value, 0) / data.length).toFixed(2)}
           </span>
         </div>
         <div style={{ color: 'var(--text-muted)' }}>
-          MAX:{' '}
-          <span style={{ color: color }} className="font-bold">
+          Max:{' '}
+          <span style={{ color: 'var(--text-primary)' }} className="font-semibold">
             {Math.max(...data.map((d) => d.value)).toFixed(2)}
           </span>
         </div>
         <div style={{ color: 'var(--text-muted)' }}>
-          MIN:{' '}
-          <span style={{ color: 'var(--text-secondary)' }} className="font-bold">
+          Min:{' '}
+          <span style={{ color: 'var(--text-primary)' }} className="font-semibold">
             {Math.min(...data.map((d) => d.value)).toFixed(2)}
           </span>
         </div>

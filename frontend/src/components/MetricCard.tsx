@@ -22,45 +22,26 @@ export const MetricCard: React.FC<MetricCardProps> = ({
   color = 'cyan',
 }) => {
   const [displayValue, setDisplayValue] = useState<string | number>(0);
-  const [isAnimating, setIsAnimating] = useState(false);
   const prevValueRef = useRef<string | number>(value);
 
   const colorConfig = {
     cyan: {
-      bg: 'rgba(0, 212, 255, 0.1)',
-      border: 'var(--accent-cyan)',
-      icon: 'var(--accent-cyan)',
-      glow: 'var(--glow-cyan)',
+      icon: 'var(--accent-info)',
     },
     blue: {
-      bg: 'rgba(0, 145, 255, 0.1)',
-      border: 'var(--accent-blue)',
-      icon: 'var(--accent-blue)',
-      glow: 'var(--glow-blue)',
+      icon: 'var(--accent-info)',
     },
     green: {
-      bg: 'rgba(0, 255, 136, 0.1)',
-      border: 'var(--accent-success)',
       icon: 'var(--accent-success)',
-      glow: 'var(--glow-success)',
     },
     yellow: {
-      bg: 'rgba(255, 170, 0, 0.1)',
-      border: 'var(--accent-warning)',
       icon: 'var(--accent-warning)',
-      glow: '0 0 20px rgba(255, 170, 0, 0.3)',
     },
     red: {
-      bg: 'rgba(255, 68, 68, 0.1)',
-      border: 'var(--accent-danger)',
       icon: 'var(--accent-danger)',
-      glow: '0 0 20px rgba(255, 68, 68, 0.3)',
     },
     purple: {
-      bg: 'rgba(147, 51, 234, 0.1)',
-      border: '#9333ea',
-      icon: '#9333ea',
-      glow: '0 0 20px rgba(147, 51, 234, 0.3)',
+      icon: 'var(--accent-info)',
     },
   };
 
@@ -69,7 +50,6 @@ export const MetricCard: React.FC<MetricCardProps> = ({
   // Animate number changes
   useEffect(() => {
     if (typeof value === 'number' && typeof prevValueRef.current === 'number') {
-      setIsAnimating(true);
       const start = prevValueRef.current;
       const end = value;
       const duration = 800;
@@ -85,8 +65,6 @@ export const MetricCard: React.FC<MetricCardProps> = ({
 
         if (progress < 1) {
           requestAnimationFrame(animate);
-        } else {
-          setIsAnimating(false);
         }
       };
 
@@ -99,25 +77,12 @@ export const MetricCard: React.FC<MetricCardProps> = ({
   }, [value]);
 
   return (
-    <div
-      className="card-command-center p-6 group animate-slide-in"
-      style={{
-        animationDelay: `${Math.random() * 0.2}s`,
-      }}
-    >
-      {/* Animated top border */}
-      <div
-        className="absolute top-0 left-0 right-0 h-px opacity-0 group-hover:opacity-100 transition-opacity"
-        style={{
-          background: `linear-gradient(90deg, transparent, ${config.border}, transparent)`,
-        }}
-      />
-
+    <div className="card p-6 animate-fade-in">
       <div className="flex items-start justify-between">
         <div className="flex-1">
           {/* Title */}
           <p
-            className="text-xs font-mono font-medium uppercase tracking-wider mb-3"
+            className="text-xs font-medium mb-3"
             style={{ color: 'var(--text-muted)' }}
           >
             {title}
@@ -125,13 +90,8 @@ export const MetricCard: React.FC<MetricCardProps> = ({
 
           {/* Value */}
           <p
-            className={`text-4xl font-display mb-2 data-value transition-all ${
-              isAnimating ? 'scale-105' : 'scale-100'
-            }`}
-            style={{
-              color: 'var(--text-primary)',
-              textShadow: isAnimating ? `0 0 20px ${config.border}` : 'none',
-            }}
+            className="text-3xl font-semibold mb-2 transition-all"
+            style={{ color: 'var(--text-primary)' }}
           >
             {displayValue}
           </p>
@@ -146,7 +106,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
           {/* Trend */}
           {trend && (
             <div
-              className="flex items-center space-x-1 mt-2 text-xs font-mono"
+              className="flex items-center space-x-1 mt-2 text-xs"
               style={{
                 color: trend.value >= 0 ? 'var(--accent-success)' : 'var(--accent-danger)',
               }}
@@ -159,36 +119,18 @@ export const MetricCard: React.FC<MetricCardProps> = ({
         </div>
 
         {/* Icon */}
-        <div className="relative">
-          <div
-            className="p-3 rounded-lg transition-all group-hover:scale-110"
-            style={{
-              background: config.bg,
-              border: `1px solid ${config.border}`,
-            }}
-          >
-            <Icon
-              className="w-6 h-6"
-              style={{ color: config.icon, strokeWidth: 2.5 }}
-            />
-          </div>
-
-          {/* Animated pulse ring */}
-          <div
-            className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 animate-pulse-glow pointer-events-none"
-            style={{
-              border: `2px solid ${config.border}`,
-              boxShadow: config.glow,
-            }}
+        <div
+          className="p-3 rounded-lg"
+          style={{
+            background: 'var(--bg-tertiary)',
+          }}
+        >
+          <Icon
+            className="w-6 h-6"
+            style={{ color: config.icon }}
           />
         </div>
       </div>
-
-      {/* Grid pattern overlay */}
-      <div
-        className="absolute inset-0 opacity-5 pointer-events-none grid-pattern"
-        style={{ borderRadius: '8px' }}
-      />
     </div>
   );
 };

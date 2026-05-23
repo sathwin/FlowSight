@@ -110,47 +110,44 @@ export const Dashboard: React.FC = () => {
     <div className="min-h-screen" style={{ background: 'var(--bg-primary)' }}>
       {/* Header */}
       <header
-        className="border-b backdrop-blur-glass sticky top-0 z-10"
+        className="border-b sticky top-0 z-10 backdrop-blur"
         style={{
-          background: 'rgba(19, 23, 41, 0.95)',
+          background: 'rgba(10, 10, 10, 0.95)',
           borderColor: 'var(--border-primary)',
         }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-display gradient-text">FlowSight</h1>
-              <p className="text-xs font-mono mt-1" style={{ color: 'var(--text-muted)' }}>
-                REAL-TIME TRAFFIC INTELLIGENCE SYSTEM
+              <h1 className="text-xl font-semibold" style={{ color: 'var(--text-primary)' }}>
+                Dashboard
+              </h1>
+              <p className="text-sm mt-1" style={{ color: 'var(--text-muted)' }}>
+                Real-time traffic monitoring
               </p>
             </div>
             <div className="flex items-center space-x-4">
-              <label className="flex items-center space-x-2 text-sm font-mono">
+              <label className="flex items-center space-x-2 text-sm">
                 <input
                   type="checkbox"
                   checked={autoRefresh}
                   onChange={(e) => setAutoRefresh(e.target.checked)}
                   className="rounded"
-                  style={{
-                    accentColor: 'var(--accent-cyan)',
-                    borderColor: 'var(--border-accent)',
-                  }}
                 />
-                <span style={{ color: 'var(--text-secondary)' }}>AUTO-REFRESH</span>
+                <span style={{ color: 'var(--text-secondary)' }}>Auto-refresh</span>
               </label>
               <div
-                className="px-3 py-1.5 rounded-md flex items-center space-x-2"
+                className="px-3 py-1.5 rounded flex items-center space-x-2"
                 style={{
-                  background: 'rgba(0, 255, 136, 0.1)',
-                  border: '1px solid var(--accent-success)',
+                  background: 'var(--bg-tertiary)',
                 }}
               >
                 <div
                   className="status-dot"
                   style={{ background: 'var(--accent-success)' }}
                 />
-                <span className="text-xs font-mono font-bold" style={{ color: 'var(--accent-success)' }}>
-                  OPERATIONAL
+                <span className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+                  Online
                 </span>
               </div>
             </div>
@@ -162,11 +159,11 @@ export const Dashboard: React.FC = () => {
         {/* Camera Selection */}
         <section className="mb-8">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-sm font-mono font-bold uppercase tracking-wider" style={{ color: 'var(--text-primary)' }}>
+            <h2 className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>
               Camera Feeds
             </h2>
-            <span className="text-xs font-mono" style={{ color: 'var(--text-muted)' }}>
-              {cameras.length} ACTIVE
+            <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
+              {cameras.length} active
             </span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -186,15 +183,14 @@ export const Dashboard: React.FC = () => {
             {/* Current Detection View */}
             <section className="mb-8">
               <div className="flex items-center space-x-3 mb-4">
-                <h2 className="text-sm font-mono font-bold uppercase tracking-wider" style={{ color: 'var(--text-primary)' }}>
+                <h2 className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>
                   Live Detection
                 </h2>
                 <span
-                  className="px-2 py-1 rounded text-xs font-mono font-bold"
+                  className="px-2 py-1 rounded text-xs"
                   style={{
-                    background: 'rgba(0, 212, 255, 0.1)',
-                    color: 'var(--accent-cyan)',
-                    border: '1px solid var(--accent-cyan)',
+                    background: 'var(--bg-tertiary)',
+                    color: 'var(--text-secondary)',
                   }}
                 >
                   {selectedCamera.name}
@@ -205,7 +201,7 @@ export const Dashboard: React.FC = () => {
 
             {/* Metrics */}
             <section className="mb-8">
-              <h2 className="text-sm font-mono font-bold uppercase tracking-wider mb-4" style={{ color: 'var(--text-primary)' }}>
+              <h2 className="text-sm font-medium mb-4" style={{ color: 'var(--text-primary)' }}>
                 Key Metrics
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -251,7 +247,7 @@ export const Dashboard: React.FC = () => {
 
             {/* Analytics Charts */}
             <section className="mb-8">
-              <h2 className="text-sm font-mono font-bold uppercase tracking-wider mb-4" style={{ color: 'var(--text-primary)' }}>
+              <h2 className="text-sm font-medium mb-4" style={{ color: 'var(--text-primary)' }}>
                 Analytics • Last 30 Minutes
               </h2>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -278,8 +274,8 @@ export const Dashboard: React.FC = () => {
                 )}
 
                 {/* Vehicle Types Distribution */}
-                <div className="card-command-center p-6 animate-slide-in">
-                  <h3 className="text-sm font-mono font-bold uppercase tracking-wider mb-4" style={{ color: 'var(--text-primary)' }}>
+                <div className="card p-6">
+                  <h3 className="text-sm font-medium mb-4" style={{ color: 'var(--text-primary)' }}>
                     Vehicle Types
                   </h3>
                   <div className="space-y-4">
@@ -288,20 +284,19 @@ export const Dashboard: React.FC = () => {
                       return (
                         <div key={type}>
                           <div className="flex items-center justify-between mb-2">
-                            <span className="text-xs font-mono font-medium uppercase" style={{ color: 'var(--text-secondary)' }}>
+                            <span className="text-xs capitalize" style={{ color: 'var(--text-secondary)' }}>
                               {type}
                             </span>
-                            <span className="text-sm font-mono font-bold" style={{ color: 'var(--text-primary)' }}>
+                            <span className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
                               {count}
                             </span>
                           </div>
-                          <div className="w-full rounded-full h-2" style={{ background: 'var(--bg-tertiary)' }}>
+                          <div className="w-full rounded-full h-1.5" style={{ background: 'var(--bg-tertiary)' }}>
                             <div
-                              className="h-2 rounded-full transition-all duration-500"
+                              className="h-1.5 rounded-full transition-all duration-500"
                               style={{
                                 width: `${percentage}%`,
-                                background: 'linear-gradient(90deg, var(--accent-cyan), var(--accent-blue))',
-                                boxShadow: 'var(--glow-cyan)',
+                                background: 'var(--text-primary)',
                               }}
                             />
                           </div>
@@ -315,7 +310,7 @@ export const Dashboard: React.FC = () => {
 
             {/* Event Stream */}
             <section>
-              <h2 className="text-sm font-mono font-bold uppercase tracking-wider mb-4" style={{ color: 'var(--text-primary)' }}>
+              <h2 className="text-sm font-medium mb-4" style={{ color: 'var(--text-primary)' }}>
                 Event Stream
               </h2>
               <EventStream />
