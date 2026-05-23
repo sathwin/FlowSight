@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { Event } from '../types';
 import { subscribeToEvents } from '../services/api';
-import { formatTimestamp, getSeverityColor } from '../utils/format';
+import { formatTimestamp } from '../utils/format';
 import { AlertCircle, Activity, AlertTriangle, Clock } from 'lucide-react';
 import clsx from 'clsx';
 
@@ -46,19 +46,42 @@ export const EventStream: React.FC = () => {
     };
   }, []);
 
+  const getSeverityStyle = (severity: string) => {
+    switch (severity) {
+      case 'critical':
+        return {
+          bg: 'rgba(255, 68, 68, 0.1)',
+          border: 'var(--accent-danger)',
+          color: 'var(--accent-danger)',
+        };
+      case 'warning':
+        return {
+          bg: 'rgba(255, 170, 0, 0.1)',
+          border: 'var(--accent-warning)',
+          color: 'var(--accent-warning)',
+        };
+      default:
+        return {
+          bg: 'rgba(0, 212, 255, 0.1)',
+          border: 'var(--accent-cyan)',
+          color: 'var(--accent-cyan)',
+        };
+    }
+  };
+
   return (
-    <div className="bg-white rounded-lg shadow-md p-4 h-full flex flex-col">
+    <div className="card-command-center p-4 h-full flex flex-col">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-lg font-semibold text-gray-900">Event Stream</h3>
-        <div className="flex items-center">
+        <h3 className="text-sm font-mono font-bold uppercase tracking-wider" style={{ color: 'var(--text-primary)' }}>
+          Live Events
+        </h3>
+        <div className="flex items-center space-x-2">
           <div
-            className={clsx(
-              'w-2 h-2 rounded-full mr-2',
-              isConnected ? 'bg-green-500 animate-pulse' : 'bg-red-500'
-            )}
+            className={clsx('status-dot', !isConnected && 'opacity-50')}
+            style={{ background: isConnected ? 'var(--accent-success)' : 'var(--accent-danger)' }}
           />
-          <span className="text-sm text-gray-600">
-            {isConnected ? 'Connected' : 'Disconnected'}
+          <span className="text-xs font-mono font-bold" style={{ color: isConnected ? 'var(--accent-success)' : 'var(--accent-danger)' }}>
+            {isConnected ? 'STREAMING' : 'OFFLINE'}
           </span>
         </div>
       </div>
@@ -68,55 +91,63 @@ export const EventStream: React.FC = () => {
         className="flex-1 overflow-y-auto space-y-2 max-h-96"
       >
         {events.length === 0 && (
-          <div className="text-center py-8 text-gray-500">
-            Waiting for events...
+          <div className="text-center py-8 font-mono text-xs" style={{ color: 'var(--text-muted)' }}>
+            WAITING FOR EVENTS...
           </div>
         )}
 
-        {events.map((event) => {
+        {events.map((event, index) => {
           const Icon = getEventIcon(event.event_type);
+          const severityStyle = getSeverityStyle(event.severity);
 
           return (
             <div
               key={event.id}
-              className="border border-gray-200 rounded-md p-3 hover:bg-gray-50 transition-colors"
+              className="card-command-center p-3 transition-all hover:border-opacity-100 animate-slide-in"
+              style={{
+                borderColor: severityStyle.border,
+                animationDelay: `${index * 0.05}s`,
+              }}
             >
               <div className="flex items-start space-x-3">
                 <div
-                  className={clsx(
-                    'p-2 rounded-full flex-shrink-0',
-                    getSeverityColor(event.severity)
-                  )}
+                  className="p-2 rounded-lg flex-shrink-0"
+                  style={{
+                    background: severityStyle.bg,
+                    border: `1px solid ${severityStyle.border}`,
+                  }}
                 >
-                  <Icon className="w-4 h-4" />
+                  <Icon className="w-4 h-4" style={{ color: severityStyle.color }} />
                 </div>
 
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-sm font-medium text-gray-900">
-                      {event.event_type.replace(/_/g, ' ').toUpperCase()}
+                    <span className="text-xs font-mono font-bold uppercase" style={{ color: severityStyle.color }}>
+                      {event.event_type.replace(/_/g, ' ')}
                     </span>
-                    <span className="text-xs text-gray-500">
+                    <span className="text-xs font-mono" style={{ color: 'var(--text-muted)' }}>
                       {formatTimestamp(event.timestamp)}
                     </span>
                   </div>
 
-                  <p className="text-sm text-gray-700 mb-1">{event.message}</p>
+                  <p className="text-sm font-mono mb-1" style={{ color: 'var(--text-secondary)' }}>
+                    {event.message}
+                  </p>
 
                   {event.camera_id && (
-                    <span className="text-xs text-gray-500">
-                      Camera: {event.camera_id}
+                    <span className="text-xs font-mono" style={{ color: 'var(--text-muted)' }}>
+                      CAM: {event.camera_id}
                     </span>
                   )}
 
                   {Object.keys(event.metadata).length > 0 && (
-                    <div className="mt-2 text-xs text-gray-600">
+                    <div className="mt-2 text-xs font-mono space-y-1" style={{ color: 'var(--text-muted)' }}>
                       {Object.entries(event.metadata).map(([key, value]) => (
-                        <div key={key}>
-                          <span className="font-medium">{key}:</span>{' '}
-                          {typeof value === 'number'
-                            ? value.toFixed(2)
-                            : String(value)}
+                        <div key={key} className="flex items-center justify-between">
+                          <span className="uppercase">{key}:</span>
+                          <span style={{ color: 'var(--text-primary)' }}>
+                            {typeof value === 'number' ? value.toFixed(2) : String(value)}
+                          </span>
                         </div>
                       ))}
                     </div>
