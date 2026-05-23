@@ -20,8 +20,8 @@ export const CameraCard: React.FC<CameraCardProps> = ({
   return (
     <div
       className={clsx(
-        'card p-4 cursor-pointer transition-all',
-        selected && 'ring-2 ring-white ring-opacity-20'
+        'card p-4 cursor-pointer transition-all hover:shadow-xl',
+        selected && 'ring-2 ring-white ring-opacity-30 shadow-lg'
       )}
       onClick={onClick}
     >
@@ -53,13 +53,15 @@ export const CameraCard: React.FC<CameraCardProps> = ({
 
       {/* Thumbnail placeholder */}
       <div
-        className="relative w-full h-32 rounded mb-3 flex items-center justify-center overflow-hidden"
+        className="relative w-full h-32 rounded-lg mb-3 flex items-center justify-center overflow-hidden"
         style={{
           background: 'var(--bg-tertiary)',
+          border: '1px solid var(--border-primary)',
+          boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.2)',
         }}
       >
         <Activity
-          className="w-12 h-12"
+          className="w-12 h-12 opacity-40"
           style={{ color: 'var(--text-muted)' }}
         />
       </div>

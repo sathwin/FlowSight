@@ -90,11 +90,11 @@ export const DetectionVisualizer: React.FC<DetectionVisualizerProps> = ({
   }, [detectionResult]);
 
   return (
-    <div className="relative w-full card overflow-hidden">
+    <div className="relative w-full card overflow-hidden" style={{ boxShadow: 'var(--shadow-md)' }}>
       <canvas
         ref={canvasRef}
         className="w-full h-auto"
-        style={{ maxHeight: '600px', display: 'block' }}
+        style={{ maxHeight: '600px', display: 'block', background: '#171717' }}
       />
 
       {/* Top overlay */}

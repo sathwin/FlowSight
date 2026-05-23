@@ -10,7 +10,6 @@ import {
   AlertCircle,
   Menu,
   X,
-  Zap,
 } from 'lucide-react';
 import clsx from 'clsx';
 
@@ -58,15 +57,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onToggle }) => {
           className="flex items-center justify-between h-16 px-6"
           style={{ borderBottom: '1px solid var(--border-primary)' }}
         >
-          <div className="flex items-center space-x-3">
-            <div
-              className="w-8 h-8 rounded flex items-center justify-center"
-              style={{
-                background: 'var(--text-primary)',
-              }}
-            >
-              <Zap className="w-5 h-5" style={{ color: 'var(--bg-primary)' }} />
-            </div>
+          <div className="flex items-center">
             <span className="font-semibold text-xl" style={{ color: 'var(--text-primary)' }}>
               FlowSight
             </span>

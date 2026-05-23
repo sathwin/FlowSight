@@ -77,12 +77,12 @@ export const MetricCard: React.FC<MetricCardProps> = ({
   }, [value]);
 
   return (
-    <div className="card p-6 animate-fade-in">
+    <div className="card p-6 animate-fade-in" style={{ overflow: 'hidden' }}>
       <div className="flex items-start justify-between">
         <div className="flex-1">
           {/* Title */}
           <p
-            className="text-xs font-medium mb-3"
+            className="text-xs font-medium mb-3 uppercase tracking-wider"
             style={{ color: 'var(--text-muted)' }}
           >
             {title}
@@ -90,8 +90,11 @@ export const MetricCard: React.FC<MetricCardProps> = ({
 
           {/* Value */}
           <p
-            className="text-3xl font-semibold mb-2 transition-all"
-            style={{ color: 'var(--text-primary)' }}
+            className="text-3xl font-bold mb-2 transition-all"
+            style={{
+              color: 'var(--text-primary)',
+              letterSpacing: '-0.02em'
+            }}
           >
             {displayValue}
           </p>
@@ -120,14 +123,15 @@ export const MetricCard: React.FC<MetricCardProps> = ({
 
         {/* Icon */}
         <div
-          className="p-3 rounded-lg"
+          className="p-3 rounded-xl transition-all"
           style={{
             background: 'var(--bg-tertiary)',
+            boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.3)',
           }}
         >
           <Icon
             className="w-6 h-6"
-            style={{ color: config.icon }}
+            style={{ color: config.icon, strokeWidth: 2 }}
           />
         </div>
       </div>

@@ -54,7 +54,7 @@ export const TrafficChart: React.FC<TrafficChartProps> = ({
   const ChartComponent = type === 'line' ? AreaChart : BarChart;
 
   return (
-    <div className="card p-6">
+    <div className="card p-6" style={{ boxShadow: 'var(--shadow-sm)' }}>
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
         <h3

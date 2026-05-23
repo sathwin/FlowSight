@@ -91,9 +91,10 @@ export const EventStream: React.FC = () => {
           return (
             <div
               key={event.id}
-              className="p-3 rounded transition-all"
+              className="p-3 rounded-lg transition-all hover:shadow-md"
               style={{
                 background: 'var(--bg-tertiary)',
+                border: '1px solid var(--border-primary)',
               }}
             >
               <div className="flex items-start space-x-3">
