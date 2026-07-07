@@ -1,12 +1,14 @@
 import pytest
-from httpx import AsyncClient
+from httpx import ASGITransport, AsyncClient
 from main import app
+
+transport = ASGITransport(app=app)
 
 
 @pytest.mark.asyncio
 async def test_health_endpoint():
     """Test health check endpoint"""
-    async with AsyncClient(app=app, base_url="http://test") as client:
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
         response = await client.get("/health")
 
         assert response.status_code == 200
@@ -21,7 +23,7 @@ async def test_health_endpoint():
 @pytest.mark.asyncio
 async def test_get_cameras():
     """Test get all cameras endpoint"""
-    async with AsyncClient(app=app, base_url="http://test") as client:
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
         response = await client.get("/api/cameras")
 
         assert response.status_code == 200
@@ -41,7 +43,7 @@ async def test_get_cameras():
 @pytest.mark.asyncio
 async def test_get_specific_camera():
     """Test get specific camera endpoint"""
-    async with AsyncClient(app=app, base_url="http://test") as client:
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
         # Get first camera
         response = await client.get("/api/cameras")
         cameras = response.json()
@@ -60,7 +62,7 @@ async def test_get_specific_camera():
 @pytest.mark.asyncio
 async def test_get_camera_not_found():
     """Test get non-existent camera"""
-    async with AsyncClient(app=app, base_url="http://test") as client:
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
         response = await client.get("/api/cameras/invalid_id")
 
         assert response.status_code == 404
@@ -69,7 +71,7 @@ async def test_get_camera_not_found():
 @pytest.mark.asyncio
 async def test_get_latest_detections():
     """Test get latest detections endpoint"""
-    async with AsyncClient(app=app, base_url="http://test") as client:
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
         response = await client.get("/api/detections/latest?camera_id=cam_001")
 
         assert response.status_code == 200
@@ -85,7 +87,7 @@ async def test_get_latest_detections():
 @pytest.mark.asyncio
 async def test_get_traffic_summary():
     """Test get traffic summary endpoint"""
-    async with AsyncClient(app=app, base_url="http://test") as client:
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
         response = await client.get("/api/traffic/summary?camera_id=cam_001")
 
         assert response.status_code == 200
@@ -101,7 +103,7 @@ async def test_get_traffic_summary():
 @pytest.mark.asyncio
 async def test_get_traffic_timeseries():
     """Test get traffic time series endpoint"""
-    async with AsyncClient(app=app, base_url="http://test") as client:
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
         response = await client.get(
             "/api/traffic/timeseries?camera_id=cam_001&metric=vehicle_count"
         )
@@ -117,7 +119,7 @@ async def test_get_traffic_timeseries():
 @pytest.mark.asyncio
 async def test_metrics_endpoint():
     """Test Prometheus metrics endpoint"""
-    async with AsyncClient(app=app, base_url="http://test") as client:
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
         response = await client.get("/metrics")
 
         assert response.status_code == 200
@@ -132,7 +134,7 @@ async def test_metrics_endpoint():
 @pytest.mark.asyncio
 async def test_request_timing_header():
     """Test that X-Process-Time header is added"""
-    async with AsyncClient(app=app, base_url="http://test") as client:
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
         response = await client.get("/health")
 
         assert "X-Process-Time" in response.headers
@@ -142,8 +144,14 @@ async def test_request_timing_header():
 @pytest.mark.asyncio
 async def test_cors_headers():
     """Test CORS headers are present"""
-    async with AsyncClient(app=app, base_url="http://test") as client:
-        response = await client.options("/api/cameras")
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        response = await client.options(
+            "/api/cameras",
+            headers={
+                "Origin": "http://localhost:3000",
+                "Access-Control-Request-Method": "GET",
+            },
+        )
 
         assert response.status_code == 200
         assert "access-control-allow-origin" in response.headers

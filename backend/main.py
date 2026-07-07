@@ -1,4 +1,5 @@
 import asyncio
+import os
 import time
 import uuid
 from contextlib import asynccontextmanager
@@ -62,10 +63,18 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-# CORS middleware
+# CORS middleware (origins configurable via FLOWSIGHT_CORS_ORIGINS, comma-separated)
+cors_origins = [
+    origin.strip()
+    for origin in os.getenv(
+        "FLOWSIGHT_CORS_ORIGINS",
+        "http://localhost:3000,http://localhost:5173",
+    ).split(",")
+    if origin.strip()
+]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # In production, specify exact origins
+    allow_origins=cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

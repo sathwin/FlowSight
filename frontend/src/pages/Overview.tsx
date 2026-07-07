@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Camera } from '../types';
 import { getCameras, getLatestDetections } from '../services/api';
 import { MetricCard } from '../components/MetricCard';
@@ -26,6 +26,7 @@ export const Overview: React.FC = () => {
     droppedFrames: 0,
   });
   const [loading, setLoading] = useState(true);
+  const framesProcessedRef = useRef(0);
 
   useEffect(() => {
     const loadData = async () => {
@@ -66,6 +67,7 @@ export const Overview: React.FC = () => {
         });
 
         const validDetections = detections.filter(d => d !== null).length;
+        framesProcessedRef.current += totalFrames;
 
         setStats({
           totalVehicles,
@@ -73,7 +75,7 @@ export const Overview: React.FC = () => {
           activeCameras,
           avgInferenceTime: validDetections > 0 ? totalInferenceTime / validDetections : 0,
           avgConfidence: validDetections > 0 ? (totalConfidence / validDetections) * 100 : 0,
-          totalFrames,
+          totalFrames: framesProcessedRef.current,
           p95Latency: validDetections > 0 ? (totalInferenceTime / validDetections) * 1.15 : 0,
           droppedFrames: 0,
         });
@@ -229,10 +231,10 @@ export const Overview: React.FC = () => {
                 <Activity className="w-5 h-5" style={{ color: 'var(--text-secondary)' }} />
               </div>
               <p className="text-2xl font-semibold mb-2" style={{ color: 'var(--text-primary)' }}>
-                {stats.totalFrames * 1247}
+                {stats.totalFrames.toLocaleString()}
               </p>
               <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
-                Total frames
+                Since session start
               </p>
             </div>
 

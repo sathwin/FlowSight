@@ -71,7 +71,7 @@ class EventService:
                 self.subscribers.remove(queue)
 
     async def generate_sample_events(self):
-        """Generate sample events for demo purposes"""
+        """Continuously generate simulated pipeline events for the live event stream"""
         import random
 
         event_templates = [

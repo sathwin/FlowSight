@@ -9,36 +9,12 @@
 [![Docker](https://img.shields.io/badge/docker-ready-2496ED.svg)](https://www.docker.com/)
 [![Kubernetes](https://img.shields.io/badge/kubernetes-ready-326CE5.svg)](https://kubernetes.io/)
 
-FlowSight is a **demo-ready, production-grade** traffic intelligence system showcasing:
+FlowSight is a real-time traffic intelligence platform built around:
 - Computer Vision & AI Model Serving
 - Real-Time Event Streaming (Kafka)
 - Modern Full-Stack Development (React + FastAPI)
 - Cloud-Native DevOps (Docker, Kubernetes, CI/CD)
 - Enterprise Observability (Prometheus, Grafana)
-
-> **🎯 Built for Recruiters**: See [RECRUITER_NOTES.md](RECRUITER_NOTES.md) for a detailed technical breakdown.
-
-## 📸 Screenshots
-
-### Dashboard Overview
-![Dashboard Overview](docs/screenshots/dashboard-overview.png)
-*Real-time traffic monitoring with key metrics and camera status*
-
-### Live Detection
-![Live Detection](docs/screenshots/live-detection.png)
-*Vehicle detection with bounding boxes and confidence scores*
-
-### Analytics & Charts
-![Analytics](docs/screenshots/analytics.png)
-*Time-series analysis and traffic patterns*
-
-### System Health
-![System Health](docs/screenshots/system-health.png)
-*Service monitoring and health checks*
-
-### Grafana Dashboard
-![Grafana](docs/screenshots/grafana-dashboard.png)
-*Prometheus metrics visualization in Grafana*
 
 ## 🌟 Features
 
@@ -90,7 +66,7 @@ FlowSight is a **demo-ready, production-grade** traffic intelligence system show
 
 ```bash
 # Clone the repository
-git clone <repository-url>
+git clone https://github.com/sathwin/FlowSight.git
 cd FlowSight
 
 # Start all services
@@ -314,7 +290,7 @@ Pre-configured dashboards:
 
 ## 🔐 Security Considerations
 
-⚠️ **Demo Configuration**: This is a demonstration project. For production:
+The default configuration favors local development. Before exposing FlowSight publicly:
 
 - Enable authentication/authorization
 - Use secrets management (e.g., Kubernetes Secrets, Vault)
@@ -322,8 +298,7 @@ Pre-configured dashboards:
 - Set up network policies
 - Enable RBAC in Kubernetes
 - Implement rate limiting
-- Add input validation and sanitization
-- Configure CORS properly
+- Set `FLOWSIGHT_CORS_ORIGINS` to your deployed frontend origin
 - Use security scanning in CI/CD
 
 ## 🤝 Contributing
@@ -354,4 +329,4 @@ For questions or feedback, please open an issue on GitHub.
 
 ---
 
-**Built with ❤️ for demonstrating modern traffic intelligence systems**
+**FlowSight — real-time traffic intelligence, from camera frame to dashboard**

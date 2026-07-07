@@ -37,7 +37,7 @@ In a production system, this would contain:
 
 ## Simulated CV Pipeline
 
-The current demo simulates the CV pipeline with:
+The current implementation simulates the CV pipeline with:
 - Random vehicle detections with realistic bounding boxes
 - Confidence scores between 0.75-0.99
 - Vehicle types: car, truck, bus, motorcycle, van
